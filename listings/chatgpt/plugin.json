@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "strokes-gained",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Golf strokes gained from a plain description of shots: expected strokes from any lie and distance, strokes gained for every shot of a hole or round, and how a handicap compares to scratch. From Mark Broadie's published PGA Tour tables.",
   "author": {
     "name": "Shotto",
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Strokes Gained by Shotto",
         "shortDescription": "Golf strokes gained calculator",
-        "longDescription": "Work out strokes gained in golf from a plain description of your shots. Tell ChatGPT where each shot was played from, such as \"a 410-yard par 4: driver to 150 in the fairway, an approach to 20 feet, two putts\", and it grades every shot against the PGA Tour baseline, by off the tee, approach, around the green and putting.\n\nThree read-only tools:\n- expected_strokes: how many strokes the average PGA Tour player takes to hole out from a lie (tee, fairway, rough, bunker, recovery or green) and a distance in yards, feet or meters.\n- strokes_gained: strokes gained for every shot of one hole or a whole round, with penalty strokes, and the totals by category.\n- compare_to_handicap: how many strokes a typical golfer at a handicap loses to a scratch golfer in the long game, short game, bunkers and putting, and the handicap a strokes-gained number plays like.\n\nThe numbers come from Mark Broadie's published tables: about 8 million PGA Tour ShotLink shots for expected strokes, and his amateur data for handicap levels. No account is needed, and the tools are read-only calculations over those tables.\n\nThe same calculations are open source as the strokes-gained packages on npm and PyPI (github.com/shottogolf/strokes-gained). Made by Shotto, an AI agent for golf on iPhone and Apple Watch.",
+        "longDescription": "Work out strokes gained in golf from a plain description of your shots. Tell ChatGPT where each shot was played from, such as \"a 410-yard par 4: driver to 150 in the fairway, an approach to 20 feet, two putts\", and it grades every shot against a scratch golfer, or the PGA Tour or any handicap, in a card showing what each shot did and what it gained or lost, by off the tee, approach, around the green and putting.\n\nThree read-only tools:\n- expected_strokes: how many strokes the average PGA Tour player takes to hole out from a lie (tee, fairway, rough, bunker, recovery or green) and a distance in yards, feet or meters.\n- strokes_gained: strokes gained for every shot of one hole or a whole round, with penalty strokes, and the totals by category, against a scratch golfer by default, the PGA Tour, or any handicap. It opens in a card with a switch between the three.\n- compare_to_handicap: how many strokes a typical golfer at a handicap loses to a scratch golfer in the long game, short game, bunkers and putting, and the handicap a strokes-gained number plays like.\n\nThe numbers come from Mark Broadie's published tables: about 8 million PGA Tour ShotLink shots for expected strokes, and his amateur data for handicap levels. No account is needed, and the tools are read-only calculations over those tables.\n\nThe same calculations are open source as the strokes-gained packages on npm and PyPI (github.com/shottogolf/strokes-gained). Made by Shotto, an AI agent for golf on iPhone and Apple Watch.",
         "developerName": "Shotto",
         "category": "Productivity",
         "capabilities": [
@@ -54,7 +54,7 @@
               "description": "Grade one hole shot by shot",
               "prompt": "On a 410-yard par 4 I hit driver to 150 yards in the fairway, my approach to 20 feet, then two-putted (the second putt was from 3 feet). What did each shot gain or lose?",
               "tools_triggered": "strokes_gained",
-              "expected_behavior": "Calls strokes_gained with one par-4 hole and positions tee 410 yards, fairway 150 yards, green 20 feet, green 3 feet. Reports about +0.06 off the tee, +0.08 on the approach, -0.17 and +0.04 on the putts, 0.00 for the hole against the PGA Tour."
+              "expected_behavior": "Calls strokes_gained with one par-4 hole and positions tee 410 yards, fairway 150 yards, green 20 feet, green 3 feet. Shows the strokes-gained card: against a scratch golfer (the default) about +0.16 for the drive (260 yds to the fairway), +0.17 for the approach (143 yds to the green), -0.15 and +0.06 on the putts, +0.24 for the hole, and +0.00 against the PGA Tour. Pressing \"15 handicap\" on the card shows +0.78."
             },
             {
               "description": "Expected strokes from a spot",
@@ -78,7 +78,7 @@
               "description": "A hole with a penalty",
               "prompt": "On a 180-yard par 3 I hit it in the water, dropped 60 yards out in the fairway, pitched to 8 feet and made the putt. Strokes gained for each shot?",
               "tools_triggered": "strokes_gained",
-              "expected_behavior": "Calls strokes_gained with a par-3 hole: tee 180 yards, then fairway 60 yards with penalty_strokes 1, then green 8 feet. Reports the tee shot as an approach at about -1.65 including the penalty, the pitch about +0.20, the putt about +0.50, and 4 strokes, about -0.95 against the Tour."
+              "expected_behavior": "Calls strokes_gained with a par-3 hole: tee 180 yards, then fairway 60 yards with penalty_strokes 1, then green 8 feet. Shows the card against a scratch golfer: the tee shot about -1.55 including the penalty (\"Penalty · +1 stroke\"), the pitch about +0.30, the putt about +0.54, a bogey 4, about -0.72 for the hole and -0.95 against the PGA Tour."
             }
           ],
           "negative": [
@@ -96,11 +96,11 @@
             }
           ]
         },
-        "demo_recording_url": "",
+        "demo_recording_url": "https://shottogolf.com/press/strokes-gained-chatgpt-demo.mp4",
         "commerce": false
       },
       "publication": {
-        "release_notes": "First release: three read-only tools (expected_strokes, strokes_gained, compare_to_handicap)."
+        "release_notes": "First release: three read-only tools (expected_strokes, strokes_gained, compare_to_handicap). Strokes gained opens in a card showing each shot, what it did, the totals and the categories, with a switch between a scratch golfer, the PGA Tour and a handicap."
       }
     }
   }

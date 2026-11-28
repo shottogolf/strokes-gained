@@ -7,7 +7,7 @@ ONE-LINER (<=200)
 Golf strokes gained: expected strokes from any lie and distance, strokes gained for every shot of a hole or round, and how a handicap compares to scratch.
 
 DESCRIPTION (<=2000)
-Work out strokes gained in golf from a plain description of your shots. Tell Claude where each shot was played from, such as "a 410-yard par 4: driver to 150 in the fairway, an approach to 20 feet, two putts", and it grades every shot against the PGA Tour baseline, by off the tee, approach, around the green and putting.
+Work out strokes gained in golf from a plain description of your shots. Tell Claude where each shot was played from, such as "a 410-yard par 4: driver to 150 in the fairway, an approach to 20 feet, two putts", and it grades every shot against a scratch golfer, or the PGA Tour or any handicap, in a card showing what each shot did and what it gained or lost, by off the tee, approach, around the green and putting.
 
 Three read-only tools:
 - expected_strokes: how many strokes the average PGA Tour player takes to hole out from a lie (tee, fairway, rough, bunker, recovery or green) and a distance in yards, feet or meters.

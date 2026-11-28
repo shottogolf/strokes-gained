@@ -9,4 +9,4 @@ Use the strokes-gained tools when a golfer describes shots and wants to know how
 - If the golfer leaves out a lie or a distance you need, ask for it rather than guessing.
 - For "how many strokes from here?", call `expected_strokes`.
 - For "how does a 15 handicap compare?" or "what handicap does that play like?", call `compare_to_handicap`.
-- Strokes gained is against the average PGA Tour player, so most amateurs are negative. When that matters, use `compare_to_handicap` for a fairer comparison.
+- `strokes_gained` measures against a scratch golfer by default. Pass baseline "tour" for the PGA Tour, or "handicap" with an index ("compared with a 15 handicap"). Where the card shows, it already lists every shot and the totals, so reply in a sentence or two.
