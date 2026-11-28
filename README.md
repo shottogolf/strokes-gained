@@ -24,6 +24,10 @@ Made by [Shotto](https://shottogolf.com), an AI agent for golf on iPhone and App
 | JavaScript | [`strokes-gained` on npm](https://www.npmjs.com/package/strokes-gained) | [js/README.md](js/README.md) |
 | Python | [`strokes-gained` on PyPI](https://pypi.org/project/strokes-gained/) | [python/README.md](python/README.md) |
 
+## Use it in Claude or ChatGPT
+
+Add `https://shottogolf.com/mcp` to Claude or ChatGPT as a custom connector. It's free and needs no account. Then ask in plain words: "I drove it to 150 yards in the fairway, hit it to 20 feet and two-putted. What did each shot gain?" The assistant reads your description, and the connector does the maths with these same tables. Its tools are `expected_strokes`, `strokes_gained` (one hole or a whole round) and `compare_to_handicap`.
+
 ## What is strokes gained?
 
 Strokes gained measures each golf shot against a benchmark: the average number of strokes it takes to hole out from where the ball was. A shot that leaves you somewhere better than the benchmark expects gains strokes, and one that leaves you somewhere worse loses them. Added up over a round, it shows where your strokes are won and lost: off the tee, on approach shots, around the green and on the putting green.

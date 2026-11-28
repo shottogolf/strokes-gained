@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.shottogolf/strokes-gained",
+  "title": "Strokes Gained by Shotto",
+  "description": "Golf strokes gained: expected strokes from any lie, shot-by-shot strokes gained, handicap levels.",
+  "version": "0.1.0",
+  "websiteUrl": "https://shottogolf.com/strokes-gained",
+  "repository": {
+    "url": "https://github.com/shottogolf/strokes-gained",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://shottogolf.com/mcp"
+    }
+  ]
+}

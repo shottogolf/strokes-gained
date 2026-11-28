@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "strokes-gained",
+  "version": "0.1.0",
+  "description": "Golf strokes gained from a plain description of shots: expected strokes from any lie and distance, strokes gained for every shot of a hole or round, and how a handicap compares to scratch. From Mark Broadie's published PGA Tour tables.",
+  "author": {
+    "name": "Shotto",
+    "email": "support@shottogolf.com",
+    "url": "https://shottogolf.com"
+  },
+  "homepage": "https://shottogolf.com/strokes-gained",
+  "repository": "https://github.com/shottogolf/strokes-gained",
+  "license": "MIT",
+  "keywords": [
+    "golf",
+    "strokes gained",
+    "handicap",
+    "golf stats"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Strokes Gained by Shotto",
+        "shortDescription": "Golf strokes gained calculator",
+        "longDescription": "Work out strokes gained in golf from a plain description of your shots. Tell ChatGPT where each shot was played from, such as \"a 410-yard par 4: driver to 150 in the fairway, an approach to 20 feet, two putts\", and it grades every shot against the PGA Tour baseline, by off the tee, approach, around the green and putting.\n\nThree read-only tools:\n- expected_strokes: how many strokes the average PGA Tour player takes to hole out from a lie (tee, fairway, rough, bunker, recovery or green) and a distance in yards, feet or meters.\n- strokes_gained: strokes gained for every shot of one hole or a whole round, with penalty strokes, and the totals by category.\n- compare_to_handicap: how many strokes a typical golfer at a handicap loses to a scratch golfer in the long game, short game, bunkers and putting, and the handicap a strokes-gained number plays like.\n\nThe numbers come from Mark Broadie's published tables: about 8 million PGA Tour ShotLink shots for expected strokes, and his amateur data for handicap levels. No account is needed, and the tools are read-only calculations over those tables.\n\nThe same calculations are open source as the strokes-gained packages on npm and PyPI (github.com/shottogolf/strokes-gained). Made by Shotto, an AI agent for golf on iPhone and Apple Watch.",
+        "developerName": "Shotto",
+        "category": "Sports",
+        "capabilities": [
+          "Expected strokes to hole out from any lie and distance",
+          "Strokes gained for every shot of a hole or round",
+          "Strokes lost to scratch at any handicap"
+        ],
+        "websiteURL": "https://shottogolf.com/strokes-gained",
+        "supportURL": "https://shottogolf.com/support",
+        "privacyPolicyURL": "https://shottogolf.com/privacy",
+        "termsOfServiceURL": "https://shottogolf.com/terms",
+        "defaultPrompt": [
+          "On a par 4 I drove to 150 in the fairway, hit it to 20 feet and two-putted. Strokes gained?",
+          "How many strokes does a tour pro average from 100 yards in the rough?",
+          "Where does a 15 handicap lose strokes to a scratch golfer?"
+        ],
+        "brandColor": "#1E4A34",
+        "brandColorDark": "#8FE0A0",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Grade one hole shot by shot",
+              "prompt": "On a 410-yard par 4 I hit driver to 150 yards in the fairway, my approach to 20 feet, then two-putted (the second putt was from 3 feet). What did each shot gain or lose?",
+              "tools_triggered": "strokes_gained",
+              "expected_behavior": "Calls strokes_gained with one par-4 hole and positions tee 410 yards, fairway 150 yards, green 20 feet, green 3 feet. Reports about +0.06 off the tee, +0.08 on the approach, -0.17 and +0.04 on the putts, 0.00 for the hole against the PGA Tour."
+            },
+            {
+              "description": "Expected strokes from a spot",
+              "prompt": "How many strokes does a tour pro average from 150 yards in the rough?",
+              "tools_triggered": "expected_strokes",
+              "expected_behavior": "Calls expected_strokes with lie rough and distance 150 yards, and answers about 3.19 strokes."
+            },
+            {
+              "description": "A putt in feet",
+              "prompt": "What's the expected number of putts from 8 feet for a PGA Tour player?",
+              "tools_triggered": "expected_strokes",
+              "expected_behavior": "Calls expected_strokes with lie green and distance 8 feet, and answers about 1.50."
+            },
+            {
+              "description": "Handicap comparison",
+              "prompt": "I'm a 15 handicap. Where do golfers like me usually lose strokes to a scratch golfer?",
+              "tools_triggered": "compare_to_handicap",
+              "expected_behavior": "Calls compare_to_handicap with handicap 15. Reports about 13.7 strokes per 18 holes: about 8.1 in the long game, 3.0 in the short game, 0.5 from bunkers and 2.0 putting."
+            },
+            {
+              "description": "A hole with a penalty",
+              "prompt": "On a 180-yard par 3 I hit it in the water, dropped 60 yards out in the fairway, pitched to 8 feet and made the putt. Strokes gained for each shot?",
+              "tools_triggered": "strokes_gained",
+              "expected_behavior": "Calls strokes_gained with a par-3 hole: tee 180 yards, then fairway 60 yards with penalty_strokes 1, then green 8 feet. Reports the tee shot as an approach at about -1.65 including the penalty, the pitch about +0.20, the putt about +0.50, and 4 strokes, about -0.95 against the Tour."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A swing tip is not a calculation; the tools should not be called.",
+              "prompt": "How do I fix my slice with the driver?"
+            },
+            {
+              "description": "Tour statistics lookups are outside the tools, which only calculate from shots the user describes.",
+              "prompt": "What was Scottie Scheffler's strokes gained putting last season?"
+            },
+            {
+              "description": "Booking tee times is unrelated; the tools should not be called and nothing should be booked.",
+              "prompt": "Book me a tee time at Pebble Beach for Saturday morning."
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: three read-only tools (expected_strokes, strokes_gained, compare_to_handicap)."
+      }
+    }
+  }
+}
