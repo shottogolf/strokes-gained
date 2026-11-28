@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "strokes-gained"
-version = "0.1.0"
+version = "0.2.0"
 description = "Calculate strokes gained in golf: expected strokes to hole out from any lie and distance, strokes gained per shot, hole and round, and strokes lost to scratch by handicap. From Mark Broadie's PGA Tour tables. Library, CLI and pandas helper, no dependencies. From Shotto, an AI agent for golf on iPhone and Apple Watch."
 readme = "README.md"
 license = "MIT"

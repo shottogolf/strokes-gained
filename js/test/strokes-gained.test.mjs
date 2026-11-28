@@ -10,6 +10,7 @@ import path from 'node:path';
 import {
   expectedStrokes, strokesGained, category, hole, round, levelVsScratch, tourVsScratch,
   playsLikeHandicap, parsePosition, parseHole, distanceYards, baseline,
+  sgShift, baselineShift, parseVs, vsLabel, TYPICAL_ROUND,
 } from '../src/index.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -37,6 +38,48 @@ test('conformance: plays-like handicap', () => {
   for (const c of cases.playsLike) {
     close(playsLikeHandicap(c.sgVsScratch, c.buckets, { extendingToTour: c.extendingToTour }), c.handicap, `${c.sgVsScratch}`);
   }
+});
+
+test('conformance: reading a Tour number against scratch or a handicap (the app\'s SGConversion.shift)', () => {
+  assert.ok(cases.shifts.length > 50);
+  for (const c of cases.shifts) close(sgShift(c.category, c.vs, c), c.shift, `${c.category} vs ${c.vs}`);
+});
+
+test('conformance: whole holes against each baseline', () => {
+  for (const c of cases.holesVs) {
+    const h = hole(c.positions, { par: c.par, vs: c.vs });
+    h.shots.forEach((s, i) => close(s.strokesGained, c.strokesGained[i], `shot ${i + 1} vs ${c.vs}`));
+    close(h.total, c.total, `total vs ${c.vs}`);
+    for (const [k, v] of Object.entries(c.byCategory)) close(h.byCategory[k], v, `${k} vs ${c.vs}`);
+  }
+});
+
+test('baselines: tour changes nothing, scratch and handicaps add in order', () => {
+  const pos = parseHole('tee 410, fairway 150, green 20ft, green 3ft');
+  const tour = hole(pos, { par: 4 });
+  assert.equal(tour.vs, 'tour');
+  tour.shots.forEach((s) => assert.equal(s.strokesGained, s.strokesGainedTour));
+  const totals = ['scratch', 5, 15, 25].map((vs) => hole(pos, { par: 4, vs }).total);
+  totals.reduce((prev, t) => { assert.ok(t > prev, 'a higher handicap is an easier baseline'); return t; }, tour.total);
+  close(hole(pos, { vs: 0 }).total, hole(pos, { vs: 'scratch' }).total, 'handicap 0 is scratch');
+  close(hole(pos, { vs: -3 }).total, hole(pos, { vs: 'scratch' }).total, 'a plus handicap reads as scratch');
+  // Putting's per-hole adjustment is split across the hole's putts.
+  const h = hole(pos, { vs: 'scratch' });
+  const puttShift = h.shots.filter((s) => s.category === 'putting').reduce((a, s) => a + s.strokesGained - s.strokesGainedTour, 0);
+  close(puttShift, baselineShift('putting', 'scratch'), 'one putted hole');
+  assert.equal(TYPICAL_ROUND.offTee, 14);
+});
+
+test('parsing a baseline', () => {
+  assert.deepEqual(parseVs('tour'), { kind: 'tour' });
+  assert.deepEqual(parseVs('scratch'), { kind: 'scratch' });
+  assert.deepEqual(parseVs(12.4), { kind: 'handicap', handicap: 12.4 });
+  assert.deepEqual(parseVs('15'), { kind: 'handicap', handicap: 15 });
+  assert.deepEqual(parseVs('handicap:8'), { kind: 'handicap', handicap: 8 });
+  assert.throws(() => parseVs('pro'), /unknown baseline/);
+  assert.equal(vsLabel('scratch'), 'a scratch golfer');
+  assert.equal(vsLabel(15), 'a typical 15 handicap');
+  assert.equal(vsLabel('tour'), 'the PGA Tour');
 });
 
 test('table points read back exactly', () => {

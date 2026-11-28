@@ -10,6 +10,7 @@ BASELINE: Dict[str, Any] = {
         "putting": "The Tour expected-putts curve by distance in feet, anchored to the paper's 16-foot value of 1.80.",
         "levels": "Broadie's Golfmetrics amateur data (Table 4): strokes per 18-hole round against a scratch golfer for each part of the game. The handicap for each group (about 5, 17 and 30) is our estimate of the middle of its scoring band.",
         "tourEdge": "Broadie, Every Shot Counts (2014): the average Tour player is about 5.4 strokes a round better than scratch. The split by part of the game is our estimate.",
+        "typicalRound": "How many shots a golfer plays per 18 holes in each category, used to spread a level's per-round strokes over single shots when no real counts are given. Our estimate for a round of par 72 (14 driving holes, the rest approach and short game, 18 putted holes); pass a golfer's own counts for a closer reading.",
     },
     "tour": {
         "gridYards": (10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600),
@@ -37,5 +38,11 @@ BASELINE: Dict[str, Any] = {
             "putting": 0.65,
         },
         "tourEffectiveIndex": -5.4,
+    },
+    "typicalRound": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18,
     },
 }

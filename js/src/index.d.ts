@@ -19,29 +19,42 @@ export interface Shot {
   penaltyStrokes?: number;
 }
 
+/** Who strokes are measured against: the Tour, scratch, or a handicap index. */
+export type Vs = 'tour' | 'scratch' | number | string;
+
 export interface HoleShot {
   start: Position;
   end: Position | null;
   holed: boolean;
   penaltyStrokes: number;
   category: Category;
+  /** Against the hole's `vs`. */
   strokesGained: number;
+  /** Against the PGA Tour. */
+  strokesGainedTour: number;
 }
 
 export interface Hole {
   par: number;
+  vs: Vs;
   strokes: number;
   shots: HoleShot[];
   byCategory: Record<Category, number>;
   total: number;
+  totalTour: number;
 }
 
 export interface Round {
   holes: number;
+  vs: Vs;
   strokes: number;
   byCategory: Record<Category, number>;
   total: number;
+  totalTour: number;
 }
+
+/** Shots per 18 holes by category (offTee, approach, aroundGreen, putting). */
+export type RoundCounts = Record<Category, number>;
 
 export declare const LIES: readonly Lie[];
 export declare const CATEGORIES: readonly Category[];
@@ -66,8 +79,17 @@ export declare function expectedStrokes(position: Position): number;
 export declare function strokesGained(shot: Shot): number;
 /** The category a shot counts in. A par-3 tee shot is an approach; around the green is 30 yards and in. */
 export declare function category(start: Position, opts?: { par?: number; aroundGreenMaxYards?: number }): Category;
-/** Strokes gained for every shot on a hole; the last position was holed. */
-export declare function hole(positions: Position[], opts?: { par?: number }): Hole;
+/** Strokes gained for every shot on a hole; the last position was holed. `vs` defaults to 'tour'. */
+export declare function hole(positions: Position[], opts?: { par?: number; vs?: Vs; counts?: RoundCounts }): Hole;
+/** A typical round's shots per category, used to spread a level's per-round strokes over single shots. */
+export declare const TYPICAL_ROUND: Readonly<RoundCounts>;
+export declare function parseVs(vs?: Vs): { kind: 'tour' | 'scratch' } | { kind: 'handicap'; handicap: number };
+/** "the PGA Tour", "a scratch golfer", "a typical 15 handicap". */
+export declare function vsLabel(vs?: Vs): string;
+/** What to add to a Tour number in `category` to read it against `vs` (per putted hole for putting). Mirrors Shotto's SGConversion.shift. */
+export declare function sgShift(category: Category, vs: Vs, conversion: { scoredPer18: Partial<RoundCounts>; teeShare: number; longCoverage?: number }): number;
+/** `sgShift` with a round's counts (the typical round by default). */
+export declare function baselineShift(category: Category, vs?: Vs, opts?: { counts?: RoundCounts }): number;
 /** Add up holes from `hole()`. */
 export declare function round(holes: Hole[]): Round;
 /** Strokes per round a golfer of this handicap gives away to scratch in one part of the game. */

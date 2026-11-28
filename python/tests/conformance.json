@@ -1367,5 +1367,1525 @@
       "extendingToTour": true,
       "handicap": 30
     }
+  ],
+  "shifts": [
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "offTee",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "offTee",
+      "vs": "scratch",
+      "shift": 0.098666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "offTee",
+      "vs": 0,
+      "shift": 0.098666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "offTee",
+      "vs": 5,
+      "shift": 0.157333333
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "offTee",
+      "vs": 12.5,
+      "shift": 0.275666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "offTee",
+      "vs": 30,
+      "shift": 0.565333333
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "offTee",
+      "vs": -2,
+      "shift": 0.098666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "approach",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "approach",
+      "vs": "scratch",
+      "shift": 0.098666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "approach",
+      "vs": 0,
+      "shift": 0.098666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "approach",
+      "vs": 5,
+      "shift": 0.157333333
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "approach",
+      "vs": 12.5,
+      "shift": 0.275666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "approach",
+      "vs": 30,
+      "shift": 0.565333333
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "approach",
+      "vs": -2,
+      "shift": 0.098666667
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "aroundGreen",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "aroundGreen",
+      "vs": "scratch",
+      "shift": 0.14
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "aroundGreen",
+      "vs": 0,
+      "shift": 0.14
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "aroundGreen",
+      "vs": 5,
+      "shift": 0.273333333
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "aroundGreen",
+      "vs": 12.5,
+      "shift": 0.523333333
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "aroundGreen",
+      "vs": 30,
+      "shift": 1.26
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "aroundGreen",
+      "vs": -2,
+      "shift": 0.14
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "putting",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "putting",
+      "vs": "scratch",
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "putting",
+      "vs": 0,
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "putting",
+      "vs": 5,
+      "shift": 0.080555556
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "putting",
+      "vs": 12.5,
+      "shift": 0.132638889
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "putting",
+      "vs": 30,
+      "shift": 0.319444444
+    },
+    {
+      "scoredPer18": {
+        "offTee": 10,
+        "approach": 20,
+        "aroundGreen": 6,
+        "putting": 18
+      },
+      "teeShare": 0.3333333333333333,
+      "longCoverage": 0.8,
+      "category": "putting",
+      "vs": -2,
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "offTee",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "offTee",
+      "vs": "scratch",
+      "shift": 0.097368421
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "offTee",
+      "vs": 0,
+      "shift": 0.097368421
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "offTee",
+      "vs": 5,
+      "shift": 0.155263158
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "offTee",
+      "vs": 12.5,
+      "shift": 0.272039474
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "offTee",
+      "vs": 30,
+      "shift": 0.557894737
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "offTee",
+      "vs": -2,
+      "shift": 0.097368421
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "approach",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "approach",
+      "vs": "scratch",
+      "shift": 0.097368421
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "approach",
+      "vs": 0,
+      "shift": 0.097368421
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "approach",
+      "vs": 5,
+      "shift": 0.155263158
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "approach",
+      "vs": 12.5,
+      "shift": 0.272039474
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "approach",
+      "vs": 30,
+      "shift": 0.557894737
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "approach",
+      "vs": -2,
+      "shift": 0.097368421
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "aroundGreen",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "aroundGreen",
+      "vs": "scratch",
+      "shift": 0.13125
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "aroundGreen",
+      "vs": 0,
+      "shift": 0.13125
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "aroundGreen",
+      "vs": 5,
+      "shift": 0.25625
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "aroundGreen",
+      "vs": 12.5,
+      "shift": 0.490625
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "aroundGreen",
+      "vs": 30,
+      "shift": 1.18125
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "aroundGreen",
+      "vs": -2,
+      "shift": 0.13125
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "putting",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "putting",
+      "vs": "scratch",
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "putting",
+      "vs": 0,
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "putting",
+      "vs": 5,
+      "shift": 0.080555556
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "putting",
+      "vs": 12.5,
+      "shift": 0.132638889
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "putting",
+      "vs": 30,
+      "shift": 0.319444444
+    },
+    {
+      "scoredPer18": {
+        "offTee": 14,
+        "approach": 24,
+        "aroundGreen": 8,
+        "putting": 18
+      },
+      "teeShare": 0.3684210526315789,
+      "longCoverage": 1,
+      "category": "putting",
+      "vs": -2,
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "offTee",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "offTee",
+      "vs": "scratch",
+      "shift": 0.083819231
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "offTee",
+      "vs": 0,
+      "shift": 0.083819231
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "offTee",
+      "vs": 5,
+      "shift": 0.133657692
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "offTee",
+      "vs": 12.5,
+      "shift": 0.234184135
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "offTee",
+      "vs": 30,
+      "shift": 0.480261538
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "offTee",
+      "vs": -2,
+      "shift": 0.083819231
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "approach",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "approach",
+      "vs": "scratch",
+      "shift": 0.089827778
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "approach",
+      "vs": 0,
+      "shift": 0.089827778
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "approach",
+      "vs": 5,
+      "shift": 0.143238889
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "approach",
+      "vs": 12.5,
+      "shift": 0.250971528
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "approach",
+      "vs": 30,
+      "shift": 0.514688889
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "approach",
+      "vs": -2,
+      "shift": 0.089827778
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "aroundGreen",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "aroundGreen",
+      "vs": "scratch",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "aroundGreen",
+      "vs": 0,
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "aroundGreen",
+      "vs": 5,
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "aroundGreen",
+      "vs": 12.5,
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "aroundGreen",
+      "vs": 30,
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "aroundGreen",
+      "vs": -2,
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "putting",
+      "vs": "tour",
+      "shift": 0
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "putting",
+      "vs": "scratch",
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "putting",
+      "vs": 0,
+      "shift": 0.036111111
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "putting",
+      "vs": 5,
+      "shift": 0.080555556
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "putting",
+      "vs": 12.5,
+      "shift": 0.132638889
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "putting",
+      "vs": 30,
+      "shift": 0.319444444
+    },
+    {
+      "scoredPer18": {
+        "offTee": 13,
+        "approach": 27,
+        "aroundGreen": 0,
+        "putting": 18
+      },
+      "teeShare": 0.31,
+      "longCoverage": 0.95,
+      "category": "putting",
+      "vs": -2,
+      "shift": 0.036111111
+    }
+  ],
+  "holesVs": [
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 410
+        },
+        {
+          "lie": "fairway",
+          "yards": 150
+        },
+        {
+          "lie": "green",
+          "feet": 20
+        },
+        {
+          "lie": "green",
+          "feet": 3
+        }
+      ],
+      "par": 4,
+      "vs": "tour",
+      "strokesGained": [
+        0.06,
+        0.075,
+        -0.17,
+        0.04
+      ],
+      "total": 0.005,
+      "byCategory": {
+        "offTee": 0.06,
+        "approach": 0.075,
+        "aroundGreen": 0,
+        "putting": -0.13
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 410
+        },
+        {
+          "lie": "fairway",
+          "yards": 150
+        },
+        {
+          "lie": "green",
+          "feet": 20
+        },
+        {
+          "lie": "green",
+          "feet": 3
+        }
+      ],
+      "par": 4,
+      "vs": "scratch",
+      "strokesGained": [
+        0.157368421,
+        0.172368421,
+        -0.151944444,
+        0.058055556
+      ],
+      "total": 0.235847953,
+      "byCategory": {
+        "offTee": 0.157368421,
+        "approach": 0.172368421,
+        "aroundGreen": 0,
+        "putting": -0.093888889
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 410
+        },
+        {
+          "lie": "fairway",
+          "yards": 150
+        },
+        {
+          "lie": "green",
+          "feet": 20
+        },
+        {
+          "lie": "green",
+          "feet": 3
+        }
+      ],
+      "par": 4,
+      "vs": 5,
+      "strokesGained": [
+        0.215263158,
+        0.230263158,
+        -0.129722222,
+        0.080277778
+      ],
+      "total": 0.396081871,
+      "byCategory": {
+        "offTee": 0.215263158,
+        "approach": 0.230263158,
+        "aroundGreen": 0,
+        "putting": -0.049444444
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 410
+        },
+        {
+          "lie": "fairway",
+          "yards": 150
+        },
+        {
+          "lie": "green",
+          "feet": 20
+        },
+        {
+          "lie": "green",
+          "feet": 3
+        }
+      ],
+      "par": 4,
+      "vs": 15,
+      "strokesGained": [
+        0.370964912,
+        0.385964912,
+        -0.095,
+        0.115
+      ],
+      "total": 0.776929825,
+      "byCategory": {
+        "offTee": 0.370964912,
+        "approach": 0.385964912,
+        "aroundGreen": 0,
+        "putting": 0.02
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 180
+        },
+        {
+          "lie": "fairway",
+          "yards": 60,
+          "penaltyStrokes": 1
+        },
+        {
+          "lie": "green",
+          "feet": 8
+        }
+      ],
+      "par": 3,
+      "vs": "tour",
+      "strokesGained": [
+        -1.65,
+        0.2,
+        0.5
+      ],
+      "total": -0.95,
+      "byCategory": {
+        "offTee": 0,
+        "approach": -1.45,
+        "aroundGreen": 0,
+        "putting": 0.5
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 180
+        },
+        {
+          "lie": "fairway",
+          "yards": 60,
+          "penaltyStrokes": 1
+        },
+        {
+          "lie": "green",
+          "feet": 8
+        }
+      ],
+      "par": 3,
+      "vs": "scratch",
+      "strokesGained": [
+        -1.552631579,
+        0.297368421,
+        0.536111111
+      ],
+      "total": -0.719152047,
+      "byCategory": {
+        "offTee": 0,
+        "approach": -1.255263158,
+        "aroundGreen": 0,
+        "putting": 0.536111111
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 180
+        },
+        {
+          "lie": "fairway",
+          "yards": 60,
+          "penaltyStrokes": 1
+        },
+        {
+          "lie": "green",
+          "feet": 8
+        }
+      ],
+      "par": 3,
+      "vs": 5,
+      "strokesGained": [
+        -1.494736842,
+        0.355263158,
+        0.580555556
+      ],
+      "total": -0.558918129,
+      "byCategory": {
+        "offTee": 0,
+        "approach": -1.139473684,
+        "aroundGreen": 0,
+        "putting": 0.580555556
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 180
+        },
+        {
+          "lie": "fairway",
+          "yards": 60,
+          "penaltyStrokes": 1
+        },
+        {
+          "lie": "green",
+          "feet": 8
+        }
+      ],
+      "par": 3,
+      "vs": 15,
+      "strokesGained": [
+        -1.339035088,
+        0.510964912,
+        0.65
+      ],
+      "total": -0.178070175,
+      "byCategory": {
+        "offTee": 0,
+        "approach": -0.828070175,
+        "aroundGreen": 0,
+        "putting": 0.65
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 520
+        },
+        {
+          "lie": "rough",
+          "yards": 260
+        },
+        {
+          "lie": "sand",
+          "yards": 40
+        },
+        {
+          "lie": "green",
+          "feet": 12
+        },
+        {
+          "lie": "green",
+          "feet": 2
+        }
+      ],
+      "par": 5,
+      "vs": "tour",
+      "strokesGained": [
+        -0.2,
+        -0.08,
+        0.142,
+        -0.331,
+        0.009
+      ],
+      "total": -0.46,
+      "byCategory": {
+        "offTee": -0.2,
+        "approach": 0.062,
+        "aroundGreen": 0,
+        "putting": -0.322
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 520
+        },
+        {
+          "lie": "rough",
+          "yards": 260
+        },
+        {
+          "lie": "sand",
+          "yards": 40
+        },
+        {
+          "lie": "green",
+          "feet": 12
+        },
+        {
+          "lie": "green",
+          "feet": 2
+        }
+      ],
+      "par": 5,
+      "vs": "scratch",
+      "strokesGained": [
+        -0.102631579,
+        0.017368421,
+        0.239368421,
+        -0.312944444,
+        0.027055556
+      ],
+      "total": -0.131783626,
+      "byCategory": {
+        "offTee": -0.102631579,
+        "approach": 0.256736842,
+        "aroundGreen": 0,
+        "putting": -0.285888889
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 520
+        },
+        {
+          "lie": "rough",
+          "yards": 260
+        },
+        {
+          "lie": "sand",
+          "yards": 40
+        },
+        {
+          "lie": "green",
+          "feet": 12
+        },
+        {
+          "lie": "green",
+          "feet": 2
+        }
+      ],
+      "par": 5,
+      "vs": 5,
+      "strokesGained": [
+        -0.044736842,
+        0.075263158,
+        0.297263158,
+        -0.290722222,
+        0.049277778
+      ],
+      "total": 0.086345029,
+      "byCategory": {
+        "offTee": -0.044736842,
+        "approach": 0.372526316,
+        "aroundGreen": 0,
+        "putting": -0.241444444
+      }
+    },
+    {
+      "positions": [
+        {
+          "lie": "tee",
+          "yards": 520
+        },
+        {
+          "lie": "rough",
+          "yards": 260
+        },
+        {
+          "lie": "sand",
+          "yards": 40
+        },
+        {
+          "lie": "green",
+          "feet": 12
+        },
+        {
+          "lie": "green",
+          "feet": 2
+        }
+      ],
+      "par": 5,
+      "vs": 15,
+      "strokesGained": [
+        0.110964912,
+        0.230964912,
+        0.452964912,
+        -0.256,
+        0.084
+      ],
+      "total": 0.622894737,
+      "byCategory": {
+        "offTee": 0.110964912,
+        "approach": 0.683929825,
+        "aroundGreen": 0,
+        "putting": -0.172
+      }
+    }
   ]
 }

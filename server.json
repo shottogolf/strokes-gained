@@ -3,7 +3,7 @@
   "name": "com.shottogolf/strokes-gained",
   "title": "Strokes Gained by Shotto",
   "description": "Golf strokes gained: expected strokes from any lie, shot-by-shot strokes gained, handicap levels.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://shottogolf.com/strokes-gained",
   "repository": {
     "url": "https://github.com/shottogolf/strokes-gained",

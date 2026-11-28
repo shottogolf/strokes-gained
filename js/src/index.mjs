@@ -109,45 +109,68 @@ function emptyByCategory() {
  * Strokes gained for every shot on a hole. `positions` are where each shot
  * was played from, in order; the last one was holed. A position's
  * `penaltyStrokes` counts against the shot that ended there.
+ *
+ * `vs` sets who it's measured against: `'tour'` (the default), `'scratch'`, or a
+ * handicap index. Each shot's `strokesGained` is against `vs`, and
+ * `strokesGainedTour` against the Tour. Against scratch or a handicap, a level's
+ * per-round strokes are spread over a round's shots in each category (`counts`,
+ * the typical round by default); putting's is per putted hole, split across the
+ * hole's putts.
  * @param {Array<{lie: string, yards?: number, feet?: number, meters?: number, penaltyStrokes?: number}>} positions
- * @param {{par?: number}} [opts]
+ * @param {{par?: number, vs?: 'tour'|'scratch'|number|string, counts?: Record<string, number>}} [opts]
  */
-export function hole(positions, { par = 4 } = {}) {
+export function hole(positions, { par = 4, vs = 'tour', counts = TYPICAL_ROUND } = {}) {
   if (!Array.isArray(positions) || positions.length === 0) throw new TypeError('a hole needs at least one shot');
+  parseVs(vs);
   const shots = positions.map((start, i) => {
     const end = positions[i + 1] ?? null;
     const holed = end === null;
     const penaltyStrokes = end?.penaltyStrokes ?? 0;
+    const sg = strokesGained({ start, end, holed, penaltyStrokes });
     return {
       start,
       end,
       holed,
       penaltyStrokes,
       category: category(start, { par }),
-      strokesGained: strokesGained({ start, end, holed, penaltyStrokes }),
+      strokesGained: sg,
+      strokesGainedTour: sg,
     };
   });
+  const putts = shots.filter((s) => s.category === 'putting').length;
+  for (const s of shots) {
+    const shift = baselineShift(s.category, vs, { counts });
+    s.strokesGained = s.strokesGainedTour + (s.category === 'putting' ? shift / putts : shift);
+  }
   const byCategory = emptyByCategory();
   for (const s of shots) byCategory[s.category] += s.strokesGained;
-  const total = shots.reduce((a, s) => a + s.strokesGained, 0);
-  const strokes = shots.length + shots.reduce((a, s) => a + s.penaltyStrokes, 0);
-  return { par, strokes, shots, byCategory, total };
+  return {
+    par,
+    vs,
+    strokes: shots.length + shots.reduce((a, s) => a + s.penaltyStrokes, 0),
+    shots,
+    byCategory,
+    total: shots.reduce((a, s) => a + s.strokesGained, 0),
+    totalTour: shots.reduce((a, s) => a + s.strokesGainedTour, 0),
+  };
 }
 
 /**
- * Add up holes from `hole()`. Totals are against the PGA Tour.
+ * Add up holes from `hole()`. Totals are against the holes' `vs`.
  * @param {Array<ReturnType<typeof hole>>} holes
  */
 export function round(holes) {
   const byCategory = emptyByCategory();
   let total = 0;
+  let totalTour = 0;
   let strokes = 0;
   for (const h of holes) {
     for (const c of CATEGORIES) byCategory[c] += h.byCategory[c];
     total += h.total;
+    totalTour += h.totalTour ?? h.total;
     strokes += h.strokes;
   }
-  return { holes: holes.length, strokes, byCategory, total };
+  return { holes: holes.length, vs: holes[0]?.vs ?? 'tour', strokes, byCategory, total, totalTour };
 }
 
 function checkBucket(bucket) {
@@ -172,6 +195,87 @@ export function levelVsScratch(bucket, handicap) {
 export function tourVsScratch(bucket) {
   checkBucket(bucket);
   return L.tourRoundVsScratch[bucket];
+}
+
+/** Shots per 18 holes in each category for a typical round (`baseline.typicalRound`). */
+export const TYPICAL_ROUND = Object.freeze({ ...baseline.typicalRound });
+
+/**
+ * Who strokes are measured against: `'tour'` (the average PGA Tour player, the
+ * tables' own baseline), `'scratch'`, or a handicap index (a number, or a
+ * numeric string, interpolated between Broadie's levels; below 0 reads as scratch).
+ */
+export function parseVs(vs = 'tour') {
+  if (vs === 'tour' || vs === 'scratch') return { kind: vs };
+  const h = typeof vs === 'number' ? vs : Number(String(vs).replace(/^handicap:?/i, '').trim());
+  if (vs === '' || vs == null || !Number.isFinite(h)) {
+    throw new TypeError(`unknown baseline "${vs}" (expected tour, scratch or a handicap index)`);
+  }
+  return { kind: 'handicap', handicap: h };
+}
+
+/** "the PGA Tour", "a scratch golfer", "a typical 15 handicap". */
+export function vsLabel(vs = 'tour') {
+  const b = parseVs(vs);
+  if (b.kind === 'tour') return 'the PGA Tour';
+  if (b.kind === 'scratch') return 'a scratch golfer';
+  const h = b.handicap < 0 ? `+${Math.abs(b.handicap)}` : `${b.handicap}`;
+  return `a typical ${h} handicap`;
+}
+
+// The Tour's edge on scratch, and a level's strokes lost to scratch, per 18
+// holes in a display category. These mirror SGConversion.tourGap and
+// .expectation in Shotto's ShotPlacerCore (SGReference.swift); the conformance
+// cases hold the two together.
+function tourGap(category, teeShare) {
+  const t = L.tourRoundVsScratch;
+  switch (category) {
+    case 'offTee': return t.longGame * teeShare;
+    case 'approach': return t.longGame * (1 - teeShare);
+    case 'aroundGreen': return t.shortGame + t.sand;
+    case 'putting': return t.putting;
+  }
+  throw new TypeError(`unknown category "${category}"`);
+}
+
+function levelExpectation(category, handicap, teeShare) {
+  const h = Math.max(0, handicap);
+  const long = levelVsScratch('longGame', h);
+  switch (category) {
+    case 'offTee': return long * teeShare;
+    case 'approach': return long * (1 - teeShare);
+    case 'aroundGreen': return levelVsScratch('shortGame', h) + levelVsScratch('sand', h);
+    case 'putting': return levelVsScratch('putting', h);
+  }
+  throw new TypeError(`unknown category "${category}"`);
+}
+
+/**
+ * What to add to a Tour strokes-gained number in `category` to read it against
+ * `vs`: a level's per-round strokes, spread over the strokes played in that
+ * category per 18 holes. For putting it is per putted hole, not per putt. The
+ * low-level form of `baselineShift`, mirroring SGConversion.shift.
+ * @param {string} category
+ * @param {'tour'|'scratch'|number|string} vs
+ * @param {{scoredPer18: Record<string, number>, teeShare: number, longCoverage?: number}} conversion
+ */
+export function sgShift(category, vs, { scoredPer18, teeShare, longCoverage = 1 }) {
+  const b = parseVs(vs);
+  if (b.kind === 'tour') return 0;
+  const n = scoredPer18[category];
+  if (!(n > 0)) return 0;
+  let perRound = tourGap(category, teeShare);
+  if (b.kind === 'handicap') perRound -= levelExpectation(category, b.handicap, teeShare);
+  return (perRound * (category === 'putting' ? 1 : longCoverage)) / n;
+}
+
+/**
+ * `sgShift` with a round's shot counts (the typical round unless you pass a
+ * golfer's own `counts`, shots per 18 holes by category).
+ */
+export function baselineShift(category, vs = 'scratch', { counts = TYPICAL_ROUND } = {}) {
+  const teeShare = counts.offTee / (counts.offTee + counts.approach);
+  return sgShift(category, vs, { scoredPer18: counts, teeShare, longCoverage: 1 });
 }
 
 /**

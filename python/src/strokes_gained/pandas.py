@@ -9,9 +9,10 @@ from typing import Any
 from . import shots_table
 
 
-def add_strokes_gained(df: Any, hole: str = "hole", par: str = "par") -> Any:
+def add_strokes_gained(df: Any, hole: str = "hole", par: str = "par", vs: Any = "tour") -> Any:
     """Return a copy of ``df`` with ``expected``, ``category`` and
-    ``strokes_gained`` columns.
+    ``strokes_gained`` columns, against ``vs`` (``"tour"``, ``"scratch"`` or a
+    handicap index).
 
     One row per shot, in playing order. Columns: ``lie``; one of ``yards``,
     ``feet`` or ``meters`` per row (other distance columns may be empty);
@@ -33,7 +34,7 @@ def add_strokes_gained(df: Any, hole: str = "hole", par: str = "par") -> Any:
     """
     import pandas as pd  # imported here so the package works without pandas
 
-    rows = shots_table(df.to_dict("records"), hole_key=hole, par_key=par)
+    rows = shots_table(df.to_dict("records"), hole_key=hole, par_key=par, vs=vs)
     out = df.copy()
     out["expected"] = [r["expected"] for r in rows]
     out["category"] = [r["category"] for r in rows]

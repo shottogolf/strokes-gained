@@ -8,13 +8,13 @@ pip install strokes-gained                                              # PyPI
 ```
 
 ```
- 1. 410 y tee        Off the tee       +0.06
- 2. 150 y fairway    Approach          +0.08
- 3. 20 ft green      Putting           −0.17
- 4. 3 ft green       Putting           +0.04
+ 1. 410 y tee        Off the tee       +0.16
+ 2. 150 y fairway    Approach          +0.17
+ 3. 20 ft green      Putting           −0.15
+ 4. 3 ft green       Putting           +0.06
 
-4 on a par 4: +0.00 against the Tour
-Off the tee +0.06 · Approach +0.08 · Putting −0.13
+4 on a par 4: +0.24 against a scratch golfer (+0.00 against the PGA Tour)
+Off the tee +0.16 · Approach +0.17 · Putting −0.09
 ```
 
 Made by [Shotto](https://shottogolf.com), an AI agent for golf on iPhone and Apple Watch that tracks every shot from what you say and works out your strokes gained.
@@ -26,7 +26,7 @@ Made by [Shotto](https://shottogolf.com), an AI agent for golf on iPhone and App
 
 ## Use it in Claude or ChatGPT
 
-Add `https://shottogolf.com/mcp` to Claude or ChatGPT as a custom connector. It's free and needs no account. Then ask in plain words: "I drove it to 150 yards in the fairway, hit it to 20 feet and two-putted. What did each shot gain?" The assistant reads your description, and the connector does the maths with these same tables. Its tools are `expected_strokes`, `strokes_gained` (one hole or a whole round) and `compare_to_handicap`.
+Add `https://shottogolf.com/mcp` to Claude or ChatGPT as a custom connector. It's free and needs no account. Then ask in plain words: "I drove it to 150 yards in the fairway, hit it to 20 feet and two-putted. What did each shot gain?" The assistant reads your description, and the connector does the maths with these same tables, against a scratch golfer unless you ask for the Tour or a handicap. Its tools are `expected_strokes`, `strokes_gained` (one hole or a whole round) and `compare_to_handicap`.
 
 ## What is strokes gained?
 
@@ -39,6 +39,20 @@ strokes gained = expected strokes before the shot − expected strokes after it 
 From 150 yards in the fairway a PGA Tour player averages 2.95 strokes to hole out, and from 20 feet on the green 1.87. So hitting it from 150 yards to 20 feet gains 2.95 − 1.87 − 1 = **+0.08** strokes: slightly better than the average Tour player. Holing a 3-footer gains 1.04 − 0 − 1 = +0.04, and missing it loses about 0.96.
 
 Mark Broadie developed the method at Columbia Business School and explains it in [*Every Shot Counts*](https://business.columbia.edu/faculty/research/every-shot-counts-using-revolutionary-strokes-gained-approach-improve-your-golf) (2014). The PGA Tour has published strokes-gained statistics since 2011, starting with putting. There's a short guide at [shottogolf.com/strokes-gained](https://shottogolf.com/strokes-gained).
+
+## Against the Tour, scratch or any handicap
+
+Broadie's tables are the average PGA Tour player, so every number starts there. Against the Tour nearly every amateur is negative, which says little about how a shot compares with golfers like you. So a hole can also be measured against a scratch golfer or any handicap index: that level's strokes per round, in each part of the game, are spread over a round's shots and added to each shot's Tour number. A tee shot or approach is worth about 0.1 more against scratch, and about 0.3 more against a typical 15 handicap.
+
+| Measured against | That par 4 above (two putts from 20 feet) |
+| --- | --- |
+| PGA Tour | +0.00 |
+| Scratch | +0.24 |
+| 5 handicap | +0.40 |
+| 15 handicap | +0.78 |
+| 20 handicap | +0.99 |
+
+The spread uses a typical round's shots per category (14 drives, 24 approaches, 8 shots around the green, 18 putted holes); pass a golfer's own counts for a closer reading. Putting's adjustment is per putted hole, split across the hole's putts. Shotto's app reads strokes gained the same way, with each golfer's own counts.
 
 ## Strokes gained tables
 
@@ -125,7 +139,7 @@ About 14 a round: roughly 8 in the long game, 3 in the short game, half a stroke
 
 ### Is strokes gained measured against the PGA Tour or a scratch golfer?
 
-Either. The per-shot numbers here are against the PGA Tour, which is the standard reference. To read a round against scratch, add the Tour's edge on scratch for each part of the game, about 5.4 strokes a round in all.
+Either, or any handicap. The tables are the PGA Tour's, the standard reference. Measured against a scratch golfer, or a handicap like 10 or 15, the numbers say how a shot compares with golfers you'd actually play with, which is what the command line and the Claude and ChatGPT connector show by default.
 
 ### Do I need sensors or a launch monitor to track strokes gained?
 

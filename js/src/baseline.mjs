@@ -9,7 +9,8 @@ export default deepFreeze({
     "tour": "Mark Broadie (2011), \"Assessing Golfer Performance on the PGA TOUR\", Table 9: average strokes to hole out, from about 8 million ShotLink shots, 2003-2010.",
     "putting": "The Tour expected-putts curve by distance in feet, anchored to the paper's 16-foot value of 1.80.",
     "levels": "Broadie's Golfmetrics amateur data (Table 4): strokes per 18-hole round against a scratch golfer for each part of the game. The handicap for each group (about 5, 17 and 30) is our estimate of the middle of its scoring band.",
-    "tourEdge": "Broadie, Every Shot Counts (2014): the average Tour player is about 5.4 strokes a round better than scratch. The split by part of the game is our estimate."
+    "tourEdge": "Broadie, Every Shot Counts (2014): the average Tour player is about 5.4 strokes a round better than scratch. The split by part of the game is our estimate.",
+    "typicalRound": "How many shots a golfer plays per 18 holes in each category, used to spread a level's per-round strokes over single shots when no real counts are given. Our estimate for a round of par 72 (14 driving holes, the rest approach and short game, 18 putted holes); pass a golfer's own counts for a closer reading."
   },
   "tour": {
     "gridYards": [
@@ -332,5 +333,11 @@ export default deepFreeze({
       "putting": 0.65
     },
     "tourEffectiveIndex": -5.4
+  },
+  "typicalRound": {
+    "offTee": 14,
+    "approach": 24,
+    "aroundGreen": 8,
+    "putting": 18
   }
 });

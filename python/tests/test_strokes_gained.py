@@ -51,6 +51,39 @@ class Conformance(unittest.TestCase):
             self.close(got, c["handicap"], str(c["sgVsScratch"]))
 
 
+    def test_shifts_match_the_app(self):
+        self.assertGreater(len(CASES["shifts"]), 50)
+        for c in CASES["shifts"]:
+            got = sg.sg_shift(c["category"], c["vs"], c["scoredPer18"], c["teeShare"], c["longCoverage"])
+            self.close(got, c["shift"], f"{c['category']} vs {c['vs']}")
+
+    def test_holes_against_each_baseline(self):
+        for c in CASES["holesVs"]:
+            h = sg.hole(c["positions"], par=c["par"], vs=c["vs"])
+            for i, s in enumerate(h["shots"]):
+                self.close(s["strokesGained"], c["strokesGained"][i], f"shot {i + 1} vs {c['vs']}")
+            self.close(h["total"], c["total"], f"total vs {c['vs']}")
+
+
+class Baselines(unittest.TestCase):
+    def test_parse_and_label(self):
+        self.assertEqual(sg.parse_vs("scratch"), {"kind": "scratch"})
+        self.assertEqual(sg.parse_vs(12.4), {"kind": "handicap", "handicap": 12.4})
+        self.assertEqual(sg.parse_vs("15"), {"kind": "handicap", "handicap": 15})
+        with self.assertRaises(ValueError):
+            sg.parse_vs("pro")
+        self.assertEqual(sg.vs_label(15), "a typical 15 handicap")
+        self.assertEqual(sg.vs_label("scratch"), "a scratch golfer")
+
+    def test_tour_is_unchanged_and_handicaps_order(self):
+        pos = sg.parse_hole("tee 410, fairway 150, green 20ft, green 3ft")
+        t = sg.hole(pos)
+        self.assertTrue(all(s["strokesGained"] == s["strokesGainedTour"] for s in t["shots"]))
+        totals = [sg.hole(pos, vs=v)["total"] for v in ("scratch", 5, 15, 25)]
+        self.assertEqual(totals, sorted(totals))
+        self.assertAlmostEqual(sg.hole(pos, vs=0)["total"], sg.hole(pos, vs="scratch")["total"])
+
+
 class Behaviour(unittest.TestCase):
     def test_table_points_read_back_exactly(self):
         t = sg.BASELINE["tour"]
