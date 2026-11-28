@@ -1,0 +1,65 @@
+# Publishes both packages when a release is published in github.com/shottogolf/strokes-gained.
+# Trusted publishing: npm and PyPI each trust this workflow, so no tokens are stored.
+# The release tag must be v<version>, matching js/package.json and python/pyproject.toml.
+name: publish
+on:
+  release:
+    types: [published]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          js=$(node -p "require('./js/package.json').version")
+          py=$(python3 -c "import tomllib; print(tomllib.load(open('python/pyproject.toml','rb'))['project']['version'])")
+          echo "tag $tag, npm $js, PyPI $py"
+          [ "$tag" = "$js" ] && [ "$tag" = "$py" ] || { echo "::error::the tag, js/package.json and python/pyproject.toml must agree"; exit 1; }
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+  npm:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: publish (skipped if this version is already on npm)
+        working-directory: js
+        run: |
+          if npm view "strokes-gained@${{ needs.check.outputs.version }}" version >/dev/null 2>&1; then
+            echo "already published"; exit 0
+          fi
+          npm install -g npm@11
+          npm test
+          npm publish --access public --provenance
+  pypi:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: test and build
+        working-directory: python
+        run: |
+          python -m unittest discover -s tests
+          python -m pip install build
+          python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
+          skip-existing: true

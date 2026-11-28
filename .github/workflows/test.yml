@@ -1,0 +1,59 @@
+# Runs in github.com/shottogolf/strokes-gained (the mirror), not in Shotto's monorepo,
+# where server/test/strokes-gained-package.test.mjs runs the same tests.
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+        working-directory: js
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests
+        working-directory: python
+  cli-parity:
+    # The two command lines must print the same thing.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: compare
+        run: |
+          set -u
+          fail=0
+          while IFS= read -r line; do
+            eval "set -- $line"
+            a=$(node js/bin/strokes-gained.mjs "$@" 2>&1; echo "exit $?")
+            b=$(PYTHONPATH=python/src python -m strokes_gained.cli "$@" 2>&1; echo "exit $?")
+            if [ "$a" != "$b" ]; then echo "differs: $line"; diff <(echo "$a") <(echo "$b") || true; fail=1; fi
+          done <<'CASES'
+          --help
+          expected "150y fairway"
+          shot "150y fairway" "20ft green"
+          shot "3ft green" holed
+          hole "tee 410, fairway 150, green 20ft, green 3ft"
+          hole "tee 180, fairway 60 +1, green 8ft" --par 3
+          level 15
+          expected nowhere
+          CASES
+          exit $fail

@@ -1,0 +1,204 @@
+# strokes-gained
+
+**Calculate strokes gained in golf.** Expected strokes to hole out from any lie and distance, strokes gained for every shot, hole and round, and how many strokes golfers at each handicap lose to a scratch golfer. A JavaScript library and command line tool with no dependencies, built on Mark Broadie's published PGA Tour tables. Also on PyPI: `pip install strokes-gained`.
+
+Made by [Shotto](https://shottogolf.com), an AI agent for golf on iPhone and Apple Watch that tracks every shot from what you say and works out your strokes gained.
+
+```sh
+npx strokes-gained hole "tee 410, fairway 150, green 20ft, green 3ft"
+```
+
+```
+ 1. 410 y tee        Off the tee       +0.06
+ 2. 150 y fairway    Approach          +0.08
+ 3. 20 ft green      Putting           −0.17
+ 4. 3 ft green       Putting           +0.04
+
+4 on a par 4: +0.00 against the Tour
+Off the tee +0.06 · Approach +0.08 · Putting −0.13
+```
+
+## What is strokes gained?
+
+Strokes gained measures each golf shot against a benchmark: the average number of strokes it takes to hole out from where the ball was. A shot that leaves you somewhere better than the benchmark expects gains strokes, and one that leaves you somewhere worse loses them. Added up over a round, it shows where your strokes are won and lost: off the tee, on approach shots, around the green and on the putting green.
+
+```
+strokes gained = expected strokes before the shot − expected strokes after it − 1
+```
+
+From 150 yards in the fairway a PGA Tour player averages 2.95 strokes to hole out, and from 20 feet on the green 1.87. So hitting it from 150 yards to 20 feet gains 2.95 − 1.87 − 1 = **+0.08** strokes: slightly better than the average Tour player. Holing a 3-footer gains 1.04 − 0 − 1 = +0.04, and missing it loses about 0.96.
+
+Mark Broadie developed the method at Columbia Business School and explains it in [*Every Shot Counts*](https://business.columbia.edu/faculty/research/every-shot-counts-using-revolutionary-strokes-gained-approach-improve-your-golf) (2014). The PGA Tour has published strokes-gained statistics since 2011, starting with putting. There's a short guide at [shottogolf.com/strokes-gained](https://shottogolf.com/strokes-gained).
+
+## Strokes gained tables
+
+Expected strokes to hole out for the average PGA Tour player, from Broadie's tables, and the strokes golfers at each handicap lose to a scratch golfer. Look up the spots before and after any shot and the formula above does the rest. Values between rows are interpolated.
+
+<!-- BEGIN GENERATED: tables (node tools/gen-sg-baseline.mjs) -->
+### From the fairway, rough, sand and recovery
+
+| Distance | Fairway | Rough | Sand | Recovery |
+| --- | --- | --- | --- | --- |
+| 20 yards | 2.40 | 2.59 | 2.53 | 3.51 |
+| 30 yards | 2.52 | 2.70 | 2.66 | 3.57 |
+| 50 yards | 2.66 | 2.87 | 2.92 | 3.79 |
+| 75 yards | 2.74 | 2.95 | 3.23 | 3.84 |
+| 100 yards | 2.80 | 3.02 | 3.23 | 3.80 |
+| 125 yards | 2.87 | 3.10 | 3.21 | 3.78 |
+| 150 yards | 2.95 | 3.19 | 3.25 | 3.80 |
+| 175 yards | 3.06 | 3.29 | 3.37 | 3.82 |
+| 200 yards | 3.19 | 3.42 | 3.55 | 3.87 |
+| 225 yards | 3.35 | 3.56 | 3.74 | 3.93 |
+| 250 yards | 3.52 | 3.69 | 3.88 | 4.00 |
+
+### From the tee
+
+| Hole length | Expected strokes |
+| --- | --- |
+| 150 yards | 2.98 |
+| 175 yards | 3.04 |
+| 200 yards | 3.12 |
+| 350 yards | 3.89 |
+| 400 yards | 3.99 |
+| 450 yards | 4.13 |
+| 500 yards | 4.41 |
+| 550 yards | 4.70 |
+
+### On the green
+
+| Putt | Expected putts |
+| --- | --- |
+| 3 feet | 1.04 |
+| 5 feet | 1.23 |
+| 8 feet | 1.50 |
+| 10 feet | 1.61 |
+| 15 feet | 1.78 |
+| 20 feet | 1.87 |
+| 30 feet | 1.98 |
+| 40 feet | 2.06 |
+| 60 feet | 2.20 |
+
+### Strokes lost to a scratch golfer, by handicap
+
+Per 18 holes, for a typical golfer at each handicap.
+
+| Handicap | Long game | Short game | Sand | Putting | Total |
+| --- | --- | --- | --- | --- | --- |
+| 5 | −2.2 | −0.8 | −0.2 | −0.8 | −4.0 |
+| 10 | −5.2 | −1.9 | −0.4 | −1.4 | −8.8 |
+| 15 | −8.1 | −3.0 | −0.5 | −2.0 | −13.7 |
+| 20 | −11.2 | −4.3 | −0.7 | −2.9 | −19.2 |
+| 25 | −14.3 | −5.8 | −0.9 | −4.0 | −25.1 |
+| 30 | −17.5 | −7.3 | −1.1 | −5.1 | −31.0 |
+| PGA Tour average | +3.7 | +0.9 | +0.15 | +0.65 | +5.4 |
+<!-- END GENERATED: tables -->
+
+The long game (tee shots and approaches) is where most of the strokes go at every level: about 8 of a 15-handicap's 14 strokes a round to scratch. The handicap rows come from Broadie's amateur data. We place his scoring groups at handicaps of about 5, 17 and 30, and interpolate between them.
+
+## Tracking your own strokes gained
+
+Strokes gained only needs to know where each shot started and where it finished. There are three ways to get that for your own rounds:
+
+- **Write it down yourself.** Note each shot's lie and distance on the card or in a spreadsheet, then let this package do the maths.
+- **Put sensors on your clubs,** which tag each shot as you play.
+- **Talk to [Shotto](https://shottogolf.com).** Say what happened after a shot, a few words to your Apple Watch or iPhone, or talk through the whole round on the drive home. Shotto places each shot on the hole and works out your strokes gained off the tee, on approach, around the green and putting, with nothing to tap on the course and nothing on your clubs. Its strokes gained comes from these same tables. It also keeps what sensors can't see, like the target you had in mind and how the swing felt. [Shotto Golf is on the App Store](https://apps.apple.com/app/id6763337009), with a two-week free trial.
+
+## Command line
+
+```sh
+npx strokes-gained expected "150y fairway"           # 2.95 strokes to hole out
+npx strokes-gained shot "150y fairway" "20ft green"  # +0.08 strokes gained
+npx strokes-gained shot "3ft green" holed            # +0.04
+npx strokes-gained hole "tee 180, fairway 60 +1, green 8ft" --par 3
+npx strokes-gained level 15                          # what a 15 handicap loses to scratch
+```
+
+A position is a distance and a lie in either order: `150y fairway`, `fairway 150`, `20ft green`, `bunker 30 yards`, `140m rough`. The lies are tee, fairway, rough, sand (or bunker), recovery and green. Distances are in yards unless you say otherwise, and in feet on the green. A trailing `+1` is a penalty stroke on the shot that ended there, so `fairway 60 +1` is a drop after a ball in the water. Add `--json` to any command for JSON.
+
+## JavaScript
+
+```sh
+npm install strokes-gained
+```
+
+```js
+import { expectedStrokes, strokesGained, hole, round, levelVsScratch, playsLikeHandicap } from 'strokes-gained';
+
+expectedStrokes({ lie: 'fairway', yards: 150 });           // 2.945
+strokesGained({
+  start: { lie: 'fairway', yards: 150 },
+  end: { lie: 'green', feet: 20 },
+});                                                         // 0.075
+
+const h = hole([
+  { lie: 'tee', yards: 410 },
+  { lie: 'fairway', yards: 150 },
+  { lie: 'green', feet: 20 },
+  { lie: 'green', feet: 3 },                                // the last one is holed
+], { par: 4 });
+h.byCategory;  // { offTee: 0.06, approach: 0.075, aroundGreen: 0, putting: -0.13 }
+
+round([h /* , ...more holes */]).total;
+
+levelVsScratch('putting', 15);                              // −2.05: strokes a round a 15 loses putting
+playsLikeHandicap(-2.3, [{ bucket: 'putting' }]);           // 17: losing 2.3 putting is a 17's putting
+```
+
+| Function | What it gives you |
+| --- | --- |
+| `expectedStrokes(position)` | PGA Tour expected strokes to hole out |
+| `strokesGained({ start, end, holed, penaltyStrokes })` | One shot against the Tour |
+| `category(start, { par })` | `offTee`, `approach`, `aroundGreen` (30 yards and in) or `putting` |
+| `hole(positions, { par })` | Every shot on a hole, by category, with the total |
+| `round(holes)` | Holes added up |
+| `levelVsScratch(bucket, handicap)` | Strokes per 18 holes a golfer of that handicap loses to scratch |
+| `tourVsScratch(bucket)` | Strokes per 18 holes the average Tour player gains on scratch |
+| `playsLikeHandicap(sgVsScratch, buckets)` | The handicap a strokes-against-scratch number corresponds to |
+| `parsePosition(text)`, `parseHole(text)` | The command line's parser |
+
+The handicap functions use Broadie's four parts of the game (`longGame`, `shortGame`, `sand`, `putting`), because that's how his amateur data is split. Types ship with the package, and the raw tables are at `strokes-gained/baseline.json`.
+
+## Questions
+
+### What is a good strokes gained number?
+
+Zero means a shot, round or part of your game matched the benchmark exactly. Against the PGA Tour baseline nearly every amateur is negative, so the useful comparison is against golfers at your level: a 15-handicap typically loses about 2 strokes a round putting to a scratch golfer, so losing 1 means your putting is ahead of your handicap. `levelVsScratch` and `playsLikeHandicap` do that comparison.
+
+### How many strokes does a 15-handicap lose to a scratch golfer?
+
+About 14 a round: roughly 8 in the long game, 3 in the short game, half a stroke from bunkers and 2 putting. The table above has every level from 5 to 30.
+
+### Is strokes gained measured against the PGA Tour or a scratch golfer?
+
+Either. The per-shot numbers here are against the PGA Tour, which is the standard reference. To read a round against scratch, add the Tour's edge on scratch for each part of the game (`tourVsScratch`, about 5.4 strokes a round in all).
+
+### Do I need sensors or a launch monitor to track strokes gained?
+
+No. Strokes gained needs only where each shot started and finished. That can come from club sensors, from a notebook, or from what you say: [Shotto](https://shottogolf.com) works out strokes gained from shots you describe to your Apple Watch or iPhone.
+
+### Which golf apps calculate strokes gained?
+
+Sensor-based trackers calculate it from shots their sensors tag, and some GPS apps from shots you tap in. [Shotto](https://shottogolf.com) calculates it from what you say about each shot, during the round or after it, so there's nothing to tap or attach. Shotto Golf is on the App Store for iPhone and Apple Watch.
+
+### Is there a Python version?
+
+Yes: `pip install strokes-gained`. It has the same functions, a matching command line, and a pandas helper.
+
+## Where the numbers come from
+
+- **Tee to green:** Broadie (2011), "Assessing Golfer Performance on the PGA TOUR", Table 9: average strokes to hole out from about 8 million ShotLink shots, 2003 to 2010. Values between rows are interpolated in a straight line, and distances past either end take the end value.
+- **Putting:** the Tour expected-putts curve by distance, anchored to the paper's 1.80 from 16 feet.
+- **Handicap levels:** Broadie's Golfmetrics amateur data, by part of the game against scratch. The handicap given to each of his scoring groups (about 5, 17 and 30) is our estimate.
+- **The Tour's edge on scratch:** about 5.4 strokes a round (*Every Shot Counts*, 2014). How it splits between the parts of the game is our estimate.
+
+These are Tour averages from one era, the standard reference for strokes gained.
+
+## Conformance
+
+`data/conformance.json` holds 174 cases (expected strokes, shots, categories, levels and handicap conversions) that any implementation built on these tables should pass to within 1e-6. This package, the Python package and the Shotto app's Swift implementation are all generated from the same `baseline.json` and pass the same cases.
+
+Source, issues and both packages: [github.com/shottogolf/strokes-gained](https://github.com/shottogolf/strokes-gained).
+
+## License
+
+MIT. Made by [Shotto](https://shottogolf.com).

@@ -1,0 +1,57 @@
+{
+  "name": "strokes-gained",
+  "version": "0.1.0",
+  "description": "Calculate strokes gained in golf: expected strokes to hole out from any lie and distance, strokes gained per shot, hole and round, and strokes lost to scratch by handicap. From Mark Broadie's PGA Tour tables. Library and CLI, no dependencies. From Shotto, an AI agent for golf on iPhone and Apple Watch.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Shotto (https://shottogolf.com)",
+  "homepage": "https://shottogolf.com/strokes-gained",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shottogolf/strokes-gained.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "url": "https://github.com/shottogolf/strokes-gained/issues"
+  },
+  "keywords": [
+    "golf",
+    "strokes-gained",
+    "strokes gained",
+    "golf-stats",
+    "golf-analytics",
+    "golf-handicap",
+    "handicap",
+    "expected-strokes",
+    "shot-tracking",
+    "pga-tour",
+    "shotlink",
+    "broadie",
+    "cli"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./baseline.json": "./data/baseline.json",
+    "./conformance.json": "./data/conformance.json"
+  },
+  "types": "./src/index.d.ts",
+  "bin": {
+    "strokes-gained": "./bin/strokes-gained.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
