@@ -100,6 +100,13 @@ test('parsing positions', () => {
   assert.throws(() => parsePosition('somewhere'), /can't read/);
 });
 
+test('the CLI survives npm publish', () => {
+  // npm 11's publish step silently drops a bin path written "./bin/...", which
+  // would ship the package without its command (found publishing 0.1.0).
+  const pkg = JSON.parse(readFileSync(path.join(DIR, '../package.json'), 'utf8'));
+  assert.equal(pkg.bin['strokes-gained'], 'bin/strokes-gained.mjs');
+});
+
 test('the CLI', () => {
   const bin = path.join(DIR, '../bin/strokes-gained.mjs');
   const run = (...args) => execFileSync(process.execPath, [bin, ...args], { encoding: 'utf8' });

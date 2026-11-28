@@ -39,7 +39,7 @@
   },
   "types": "./src/index.d.ts",
   "bin": {
-    "strokes-gained": "./bin/strokes-gained.mjs"
+    "strokes-gained": "bin/strokes-gained.mjs"
   },
   "files": [
     "bin/",
