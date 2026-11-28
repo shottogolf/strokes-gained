@@ -30,7 +30,7 @@ strokes-gained = "strokes_gained.cli:main"
 
 [project.urls]
 Homepage = "https://shottogolf.com/strokes-gained"
-"Shotto for iPhone and Apple Watch" = "https://apps.apple.com/app/id6763337009"
+"Shotto on the App Store" = "https://apps.apple.com/app/id6763337009"
 Repository = "https://github.com/shottogolf/strokes-gained"
 Issues = "https://github.com/shottogolf/strokes-gained/issues"
 "JavaScript package" = "https://www.npmjs.com/package/strokes-gained"

@@ -132,6 +132,20 @@ class Behaviour(unittest.TestCase):
         self.assertEqual(run("expected", "nowhere").returncode, 1)
 
 
+class Metadata(unittest.TestCase):
+    def test_project_url_labels_fit_pypi(self):
+        # PyPI refuses an upload whose project URL label is over 32 characters
+        # (found publishing 0.1.0).
+        try:
+            import tomllib
+        except ImportError:  # Python 3.9 and 3.10
+            self.skipTest("tomllib needs Python 3.11")
+        with open(os.path.join(HERE, "..", "pyproject.toml"), "rb") as f:
+            urls = tomllib.load(f)["project"]["urls"]
+        for label in urls:
+            self.assertLessEqual(len(label), 32, label)
+
+
 @unittest.skipUnless(__import__("importlib").util.find_spec("pandas"), "pandas not installed")
 class Pandas(unittest.TestCase):
     def test_add_strokes_gained(self):
