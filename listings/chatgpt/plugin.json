@@ -24,7 +24,7 @@
         "shortDescription": "Golf strokes gained calculator",
         "longDescription": "Work out strokes gained in golf from a plain description of your shots. Tell ChatGPT where each shot was played from, such as \"a 410-yard par 4: driver to 150 in the fairway, an approach to 20 feet, two putts\", and it grades every shot against the PGA Tour baseline, by off the tee, approach, around the green and putting.\n\nThree read-only tools:\n- expected_strokes: how many strokes the average PGA Tour player takes to hole out from a lie (tee, fairway, rough, bunker, recovery or green) and a distance in yards, feet or meters.\n- strokes_gained: strokes gained for every shot of one hole or a whole round, with penalty strokes, and the totals by category.\n- compare_to_handicap: how many strokes a typical golfer at a handicap loses to a scratch golfer in the long game, short game, bunkers and putting, and the handicap a strokes-gained number plays like.\n\nThe numbers come from Mark Broadie's published tables: about 8 million PGA Tour ShotLink shots for expected strokes, and his amateur data for handicap levels. No account is needed, and the tools are read-only calculations over those tables.\n\nThe same calculations are open source as the strokes-gained packages on npm and PyPI (github.com/shottogolf/strokes-gained). Made by Shotto, an AI agent for golf on iPhone and Apple Watch.",
         "developerName": "Shotto",
-        "category": "Sports",
+        "category": "Productivity",
         "capabilities": [
           "Expected strokes to hole out from any lie and distance",
           "Strokes gained for every shot of a hole or round",
